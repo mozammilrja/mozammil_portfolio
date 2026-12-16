@@ -1,31 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = {
   images: string[];
   alt: string;
   imgClassName?: string;
-  intervalMs?: number; // auto-advance; 0 turns it off
+  intervalMs?: number; // average time per slide; 0 turns auto-advance off
 };
 
-// Small dependency-free carousel. Clicks on its controls don't reach the
-// parent card, so arrows/dots don't open the project modal.
-const ImageCarousel = ({ images, alt, imgClassName = "", intervalMs = 3500 }: Props) => {
+// Traffic-light colours, repeated for as many screenshots as there are.
+const DOT_COLORS = ["bg-green-400", "bg-yellow-400", "bg-red-400"];
+
+// Small dependency-free carousel. Each instance waits a random delay before
+// its first slide and then advances at a slightly random pace, so cards on the
+// same page never slide in step. Clicks on the dots don't reach the parent
+// card, so they don't open the project modal.
+const ImageCarousel = ({ images, alt, imgClassName = "", intervalMs = 4000 }: Props) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = images.length;
 
   useEffect(() => {
     if (!intervalMs || paused || count < 2) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % count), intervalMs);
-    return () => clearInterval(t);
+    let timer: ReturnType<typeof setTimeout>;
+    // Random pace: between 75% and 150% of the average interval, per slide.
+    const nextDelay = () => intervalMs * (0.75 + Math.random() * 0.75);
+    const tick = () => {
+      setIndex((i) => (i + 1) % count);
+      timer = setTimeout(tick, nextDelay());
+    };
+    // Random start, so cards that mount together begin at different times.
+    timer = setTimeout(tick, Math.random() * intervalMs * 1.5 + 800);
+    return () => clearTimeout(timer);
   }, [intervalMs, paused, count]);
 
   const go = (e: React.MouseEvent, next: number) => {
     e.stopPropagation();
-    setIndex((next + count) % count);
+    setIndex(next);
   };
 
   return (
@@ -48,35 +60,20 @@ const ImageCarousel = ({ images, alt, imgClassName = "", intervalMs = 3500 }: Pr
       </div>
 
       {count > 1 && (
-        <>
-          <button
-            type="button"
-            aria-label="Previous screenshot"
-            onClick={(e) => go(e, index - 1)}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm">
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            type="button"
-            aria-label="Next screenshot"
-            onClick={(e) => go(e, index + 1)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm">
-            <ChevronRight size={18} />
-          </button>
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                aria-label={`Show screenshot ${i + 1}`}
-                onClick={(e) => go(e, i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-5 bg-white" : "w-1.5 bg-white/60 hover:bg-white/90"
-                }`}
-              />
-            ))}
-          </div>
-        </>
+        <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`Show screenshot ${i + 1}`}
+              aria-current={i === index}
+              onClick={(e) => go(e, i)}
+              className={`h-3 rounded-full shadow transition-all duration-300 ${
+                DOT_COLORS[i % DOT_COLORS.length]
+              } ${i === index ? "w-6 opacity-100" : "w-3 opacity-50 hover:opacity-90"}`}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

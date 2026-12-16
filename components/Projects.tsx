@@ -69,6 +69,8 @@ const Projects = () => {
                   />
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+                {/* Decorative dots only when there's no carousel: a carousel draws its own dots as controls */}
+                {!(project.images && project.images.length > 1) && (
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
                   <div
@@ -78,6 +80,7 @@ const Projects = () => {
                     className="w-3 h-3 bg-red-400 rounded-full animate-pulse"
                     style={{ animationDelay: "0.4s" }}></div>
                 </div>
+                )}
                 {project.isNew && (
                   <span className="absolute top-4 left-4 px-2.5 py-1 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full shadow">
                     NEW
