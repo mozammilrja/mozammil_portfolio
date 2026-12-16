@@ -4,23 +4,14 @@ import { useState } from "react";
 import { ExternalLink, Github, X, Calendar, Users, Zap } from "lucide-react";
 import type { Project } from "@/lib/data/projects-data";
 import { projects } from "@/lib/data/projects-data";
-import { updates } from "@/lib/data/updates";
-import LatestProject from "@/components/LatestProject";
+import ImageCarousel from "@/components/ImageCarousel";
 
-// Projects shown in the "Latest" spotlight are left out of the grid below it.
-const spotlightIds = new Set(updates.map((u) => u.projectId));
-const gridProjects = projects.filter((p) => !spotlightIds.has(p.id));
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const openModal = (project: Project) => {
     setSelectedProject(project);
     document.body.style.overflow = "hidden";
-  };
-
-  const openProjectById = (id: number) => {
-    const project = projects.find((p) => p.id === id);
-    if (project) openModal(project);
   };
 
   const closeModal = () => {
@@ -48,10 +39,8 @@ const Projects = () => {
           </p>
         </div>
 
-        <LatestProject onOpenProject={openProjectById} />
-
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-          {gridProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <div
               key={project.id}
               className="group bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer"
@@ -66,12 +55,20 @@ const Projects = () => {
               <div className="relative h-48 overflow-hidden">
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-90`}></div>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+                {project.images && project.images.length > 1 ? (
+                  <ImageCarousel
+                    images={project.images}
+                    alt={project.title}
+                    imgClassName="object-cover object-top"
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
                   <div
@@ -233,28 +230,19 @@ const Projects = () => {
                 </div>
               )}
 
-              {/* Screenshot Gallery */}
+              {/* Screenshot Carousel */}
               {selectedProject.images && selectedProject.images.length > 0 && (
                 <div className="mb-8">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
                     Screenshots
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {selectedProject.images.map((src, i) => (
-                      <a
-                        key={src}
-                        href={src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
-                        <img
-                          src={src}
-                          alt={`${selectedProject.title} screenshot ${i + 1}`}
-                          loading="lazy"
-                          className="w-full h-auto"
-                        />
-                      </a>
-                    ))}
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-900">
+                    <ImageCarousel
+                      images={selectedProject.images}
+                      alt={selectedProject.title}
+                      imgClassName="object-contain"
+                      intervalMs={4500}
+                    />
                   </div>
                 </div>
               )}
