@@ -6,7 +6,7 @@ export type Update = {
   points: string[];
   tags: string[];
   images: { src: string; caption: string }[];
-  link?: { href: string; label: string };
+  projectId?: number; // opens this project's details modal
 };
 
 export const updates: Update[] = [
@@ -28,6 +28,6 @@ export const updates: Update[] = [
       { src: "/projects/everwear/product.webp", caption: "Product page" },
       { src: "/projects/everwear/ops-login.webp", caption: "Operations portal" },
     ],
-    link: { href: "#projects", label: "See project details" },
+    projectId: 4,
   },
 ];

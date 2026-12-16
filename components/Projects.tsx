@@ -4,12 +4,23 @@ import { useState } from "react";
 import { ExternalLink, Github, X, Calendar, Users, Zap } from "lucide-react";
 import type { Project } from "@/lib/data/projects-data";
 import { projects } from "@/lib/data/projects-data";
+import { updates } from "@/lib/data/updates";
+import LatestProject from "@/components/LatestProject";
+
+// Projects shown in the "Latest" spotlight are left out of the grid below it.
+const spotlightIds = new Set(updates.map((u) => u.projectId));
+const gridProjects = projects.filter((p) => !spotlightIds.has(p.id));
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const openModal = (project: Project) => {
     setSelectedProject(project);
     document.body.style.overflow = "hidden";
+  };
+
+  const openProjectById = (id: number) => {
+    const project = projects.find((p) => p.id === id);
+    if (project) openModal(project);
   };
 
   const closeModal = () => {
@@ -37,8 +48,10 @@ const Projects = () => {
           </p>
         </div>
 
+        <LatestProject onOpenProject={openProjectById} />
+
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+          {gridProjects.map((project, index) => (
             <div
               key={project.id}
               className="group bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer"

@@ -1,22 +1,12 @@
 import { Sparkles, Calendar, ArrowRight } from "lucide-react";
 import { updates } from "@/lib/data/updates";
 
-const RecentUpdates = () => {
-  return (
-    <div className="py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center px-4 py-2 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 rounded-full text-sm font-medium mb-4">
-            <Sparkles className="w-4 h-4 mr-2" />
-            What&apos;s New
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Recent Updates
-          </h2>
-          <div className="w-20 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto"></div>
-        </div>
+type Props = { onOpenProject?: (projectId: number) => void };
 
-        <div className="space-y-10">
+// Latest-project spotlight, rendered at the top of the Projects section.
+const LatestProject = ({ onOpenProject }: Props) => {
+  return (
+        <div className="space-y-10 mb-12">
           {updates.map((update) => (
             <article
               key={update.id}
@@ -24,9 +14,15 @@ const RecentUpdates = () => {
               <div className="grid grid-cols-1 lg:grid-cols-5">
                 {/* Text */}
                 <div className="lg:col-span-2 p-8 flex flex-col">
-                  <div className="flex items-center text-sm text-indigo-600 dark:text-indigo-400 font-medium mb-3">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    {update.date}
+                  <div className="flex items-center gap-3 text-sm font-medium mb-3">
+                    <span className="inline-flex items-center px-2.5 py-1 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full">
+                      <Sparkles className="w-3 h-3 mr-1" />
+                      LATEST
+                    </span>
+                    <span className="flex items-center text-indigo-600 dark:text-indigo-400">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      {update.date}
+                    </span>
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
                     {update.title}
@@ -53,13 +49,14 @@ const RecentUpdates = () => {
                       </span>
                     ))}
                   </div>
-                  {update.link && (
-                    <a
-                      href={update.link.href}
+                  {update.projectId !== undefined && onOpenProject && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenProject(update.projectId!)}
                       className="mt-auto inline-flex items-center self-start px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-medium rounded-lg hover:from-indigo-700 hover:to-violet-700 transition-all">
-                      {update.link.label}
+                      View Details
                       <ArrowRight className="ml-2 w-4 h-4" />
-                    </a>
+                    </button>
                   )}
                 </div>
 
@@ -93,9 +90,7 @@ const RecentUpdates = () => {
             </article>
           ))}
         </div>
-      </div>
-    </div>
   );
 };
 
-export default RecentUpdates;
+export default LatestProject;
