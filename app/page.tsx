@@ -12,6 +12,9 @@ const About = dynamic(() => import("@/components/About"), {
 const Experience = dynamic(() => import("@/components/Experience"), {
   loading: () => <div className="min-h-[400px] animate-pulse bg-gray-100 dark:bg-gray-800 rounded-2xl mx-4 my-8" />,
 });
+const RecentUpdates = dynamic(() => import("@/components/RecentUpdates"), {
+  loading: () => <div className="min-h-[500px] animate-pulse bg-gray-100 dark:bg-gray-800 rounded-2xl mx-4 my-8" />,
+});
 const Projects = dynamic(() => import("@/components/Projects"), {
   loading: () => <div className="min-h-[600px] animate-pulse bg-gray-100 dark:bg-gray-800 rounded-2xl mx-4 my-8" />,
 });
@@ -43,6 +46,10 @@ export default function Home() {
 
         <section id="experience">
           <Experience />
+        </section>
+
+        <section id="updates">
+          <RecentUpdates />
         </section>
 
         <section id="projects">

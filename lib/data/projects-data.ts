@@ -9,6 +9,8 @@ export type Project = {
   demoLink: string;
   githubLink: string;
   image: string;
+  images?: string[]; // optional screenshot gallery shown in the details modal
+  isNew?: boolean;
   gradient: string;
   featured: boolean;
   highlights: string[];  // Honest project highlights
@@ -17,6 +19,55 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 4,
+    title: "Everwear Commerce Platform",
+    description:
+      "Multi-region D2C fashion commerce platform for India and Europe: Next.js 16 storefront, Express/MongoDB commerce API and a role-based operations portal.",
+    problem:
+      "Wanted to build a production-grade headless commerce system end to end: catalog, checkout, payments, fulfilment and back-office in one monorepo.",
+    solution:
+      "Built a Turborepo monorepo with an Express 5 + MongoDB API (multi-document transactions, webhooks, Zod validation), a Next.js 16 / React 19 storefront with region and currency routing, and a Vite + React operations portal with one sign-in for admin, warehouse, delivery riders and Seller Hub.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "Turborepo",
+      "Razorpay",
+      "Stripe",
+      "Docker",
+    ],
+    demoLink: "#",
+    githubLink: "", // private repository
+    image: "/projects/everwear/home.webp",
+    images: [
+      "/projects/everwear/home.webp",
+      "/projects/everwear/product.webp",
+      "/projects/everwear/ops-login.webp",
+    ],
+    isNew: true,
+    gradient: "from-stone-800 to-amber-700",
+    featured: true,
+    highlights: ["Headless Commerce", "Multi-Region", "Monorepo"],
+    features: [
+      "INR / EUR Region & Currency Routing",
+      "Faceted Search & Typeahead",
+      "Razorpay, Stripe & COD Checkout",
+      "Stock Reservation & Coupons",
+      "Order Tracking & Returns",
+      "16-Module Admin Suite",
+      "Warehouse Pick, Pack & Dispatch",
+      "Delivery Rider & Seller Hub Portals",
+      "GST Invoices & Credit Notes",
+      "Dockerised Production Deploy",
+    ],
+    role: "Sole Developer — architecture, API, storefront, operations portal, deployment",
+  },
   {
     id: 1,
     title: "Meetrix Meeting",

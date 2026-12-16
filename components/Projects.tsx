@@ -56,8 +56,9 @@ const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
                   <div
@@ -67,6 +68,11 @@ const Projects = () => {
                     className="w-3 h-3 bg-red-400 rounded-full animate-pulse"
                     style={{ animationDelay: "0.4s" }}></div>
                 </div>
+                {project.isNew && (
+                  <span className="absolute top-4 left-4 px-2.5 py-1 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full shadow">
+                    NEW
+                  </span>
+                )}
                 <div className="absolute bottom-4 left-4 right-4">
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-yellow-300 transition-colors">
                     {project.title}
@@ -129,6 +135,7 @@ const Projects = () => {
                       title="Live Demo">
                       <ExternalLink size={16} />
                     </a>
+                    {project.githubLink && (
                     <a
                       href={project.githubLink}
                       target="_blank"
@@ -138,6 +145,7 @@ const Projects = () => {
                       title="GitHub">
                       <Github size={16} />
                     </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -169,8 +177,9 @@ const Projects = () => {
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <button
                 onClick={closeModal}
                 className="absolute top-4 right-4 w-10 h-10 bg-white dark:bg-gray-800 bg-opacity-20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-opacity-30 transition-all">
@@ -208,6 +217,32 @@ const Projects = () => {
                     <span className="font-semibold text-gray-900 dark:text-white">My Role: </span>
                     {(selectedProject as { role: string }).role}
                   </p>
+                </div>
+              )}
+
+              {/* Screenshot Gallery */}
+              {selectedProject.images && selectedProject.images.length > 0 && (
+                <div className="mb-8">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+                    Screenshots
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {selectedProject.images.map((src, i) => (
+                      <a
+                        key={src}
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+                        <img
+                          src={src}
+                          alt={`${selectedProject.title} screenshot ${i + 1}`}
+                          loading="lazy"
+                          className="w-full h-auto"
+                        />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               )}
 
@@ -276,6 +311,7 @@ const Projects = () => {
                   <ExternalLink className="w-5 h-5 mr-2" />
                   Live Demo
                 </a>
+                {selectedProject.githubLink && (
                 <a
                   href={selectedProject.githubLink}
                   target="_blank"
@@ -284,6 +320,7 @@ const Projects = () => {
                   <Github className="w-5 h-5 mr-2" />
                   View Code
                 </a>
+                )}
               </div>
             </div>
           </div>
