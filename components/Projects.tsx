@@ -182,7 +182,15 @@ const Projects = () => {
       {/* Modal */}
       {selectedProject && (
         <div className="fixed inset-0 bg-black bg-opacity-50 dark:bg-black dark:bg-opacity-70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-slideUp">
+          {/* Outer box doesn't scroll, so the close button stays in the corner while the content scrolls */}
+          <div className="relative max-w-4xl w-full animate-slideUp">
+            <button
+              onClick={closeModal}
+              aria-label="Close project details"
+              className="absolute top-4 right-4 z-20 w-10 h-10 bg-black/60 hover:bg-black/80 backdrop-blur-sm rounded-full flex items-center justify-center text-white shadow-lg ring-1 ring-white/20 transition-colors">
+              <X size={20} />
+            </button>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="relative h-64 overflow-hidden">
               <div
@@ -193,11 +201,6 @@ const Projects = () => {
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-              <button
-                onClick={closeModal}
-                className="absolute top-4 right-4 w-10 h-10 bg-white dark:bg-gray-800 bg-opacity-20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-opacity-30 transition-all">
-                <X size={20} />
-              </button>
               <div className="absolute bottom-6 left-6 right-6">
                 <h2 className="text-3xl font-bold text-white dark:text-gray-100 mb-2">
                   {selectedProject.title}
@@ -327,6 +330,7 @@ const Projects = () => {
                 )}
               </div>
             </div>
+          </div>
           </div>
         </div>
       )}
