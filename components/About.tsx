@@ -44,7 +44,7 @@ const About = () => {
             <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed mb-6">
               I'm a <strong className="text-indigo-600 dark:text-indigo-400">Full-Stack Developer</strong> who
               ships production-ready applications end-to-end. Over 5 years at companies like 
-              WhizHack, Antier Solutions, and ImmuneBytes, I've built real-time dashboards, 
+              WhizHack, Antier Solutions, ImmuneBytes, and Staple Logic, I've built real-time dashboards, 
               REST APIs, micro-frontend architectures, and full-stack web apps.
             </p>
 
