@@ -31,7 +31,7 @@ export const experienceData: Experience[] = [
     id: '2',
     role: 'Senior Software Engineer (Frontend)',
     company: 'Antier Solutions',
-    duration: 'February 2023 - December 2024',
+    duration: 'February 2023 - July 2025',
     location: 'Chandigarh, India',
     description: [
       'Improved WebSocket connections and real-time data synchronization within the DEX platform, reducing transaction latency by over 30 milliseconds, applying expertise in WebSockets, Next.js, Real-time Systems, and Event-Driven Architecture.',
