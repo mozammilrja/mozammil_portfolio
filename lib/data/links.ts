@@ -10,6 +10,6 @@ export const LINKS = {
   github: "https://github.com/mozammilrja",
   linkedin: "https://www.linkedin.com/in/mozammil/",
   twitter: "https://x.com/MozammilRaja",
-  portfolio: "https://mozammilraja.vercel.app",
+  portfolio: "https://mozammil-portfolio.vercel.app",
   hireMe: "https://about.me/mozammil_raja",
 };
