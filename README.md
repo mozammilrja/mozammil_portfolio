@@ -52,7 +52,7 @@ A **multi-tenant invoicing app** designed for SaaS platforms with:
 
 ## 🌐 Connect with Me  
 
-- 📧 Email: [mozammilraja0218@gmail.com](mailto:mozammilraja0218@gmail.com)  
+- 📧 Email: [mozammilrja0218@gmail.com](mailto:mozammilrja0218@gmail.com)  
 - 💼 LinkedIn: [linkedin.com/in/mozammil](https://www.linkedin.com/in/mozammil)  
 - 💻 Portfolio: [mozammil-portfolio.vercel.app](https://mozammil-portfolio.vercel.app)  
 - 🐙 GitHub: [github.com/mozammilrja](https://github.com/mozammilrja)  
