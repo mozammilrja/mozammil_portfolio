@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
   description:
-    "4+ years building high-performance web apps with React, Next.js, Node.js & MongoDB. View my projects and hire me for your next role.",
+    "5+ years building high-performance web apps with React, Next.js, Node.js & MongoDB. View my projects and hire me for your next role.",
   metadataBase: new URL("https://mozammil-portfolio.vercel.app/"),
   alternates: {
     canonical: "https://mozammil-portfolio.vercel.app/",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
     description:
-      "4+ years building web apps with React, Next.js, Node.js & MongoDB. View projects and hire me.",
+      "5+ years building web apps with React, Next.js, Node.js & MongoDB. View projects and hire me.",
     url: "https://mozammil-portfolio.vercel.app/",
     siteName: "Mozammil Raja Portfolio",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
     description:
-      "4+ years building web apps with React, Next.js, Node.js & MongoDB. View projects and hire me.",
+      "5+ years building web apps with React, Next.js, Node.js & MongoDB. View projects and hire me.",
     images: ["/profile.avif"],
     creator: "@MozammilRaja",
   },

@@ -27,7 +27,7 @@ const About = () => {
               <Briefcase className="w-8 h-8 text-green-600 dark:text-green-400" />
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Experience</p>
-                <p className="font-semibold text-gray-900 dark:text-white">4+ Years</p>
+                <p className="font-semibold text-gray-900 dark:text-white">5+ Years</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-4 bg-violet-50 dark:bg-violet-900/30 rounded-xl">
@@ -43,7 +43,7 @@ const About = () => {
             {/* Concise Intro */}
             <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed mb-6">
               I'm a <strong className="text-indigo-600 dark:text-indigo-400">Full-Stack Developer</strong> who
-              ships production-ready applications end-to-end. Over 4 years at companies like 
+              ships production-ready applications end-to-end. Over 5 years at companies like 
               WhizHack, Antier Solutions, and ImmuneBytes, I've built real-time dashboards, 
               REST APIs, micro-frontend architectures, and full-stack web apps.
             </p>

@@ -1,7 +1,7 @@
 // src/lib/links.ts
 
 export const LINKS = {
-  resume: "https://drive.google.com/file/d/1UrVfPiZ3Si-A4PzKBktJJp4yJCpEAlEs/view",
+  resume: "https://drive.google.com/file/d/1cQeYYQMmQjKwh7KDWUDImAW0GJ59n0q6/view?usp=sharing",
   email: "mozammilraja0218@gmail.com",       // Display on UI
   emailHref: "mailto:mozammilraja0218@gmail.com", // Clickable link
   phone: "+91 8102472325",

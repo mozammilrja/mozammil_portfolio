@@ -10,7 +10,7 @@
 
 ## 💼 About Me  
 
-- Frontend Engineer with **3.5+ years of experience** in building scalable, high-performance, and user-friendly web applications.  
+- Frontend Engineer with **5+ years of experience** in building scalable, high-performance, and user-friendly web applications.  
 - Strong expertise in **React.js, Next.js, TypeScript, and JavaScript (ES6+)**.  
 - Experienced in **Object-Oriented Programming (OOP), Multi-Tenant SaaS Architectures, Web3, and Micro-Frontend systems**.  
 - Skilled in **Performance Optimization, SEO, and Accessibility (WCAG 2.0 AA)**.  

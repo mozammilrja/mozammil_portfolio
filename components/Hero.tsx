@@ -60,7 +60,7 @@ const Hero = () => {
                 </span>
               </h1>
               <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
-                4+ years building{" "}
+                5+ years building{" "}
                 <span className="font-semibold text-gray-900 dark:text-white">
                   React, Next.js, Node.js & MongoDB
                 </span>{" "}
@@ -74,7 +74,7 @@ const Hero = () => {
             {/* Quick Stats */}
             <div className="flex flex-wrap gap-6 justify-center lg:justify-start text-sm">
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold text-gray-900 dark:text-white">4+</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-white">5+</span>
                 <span className="text-gray-600 dark:text-gray-400">Years Exp</span>
               </div>
               <div className="w-px h-8 bg-gray-300 dark:bg-gray-700" />

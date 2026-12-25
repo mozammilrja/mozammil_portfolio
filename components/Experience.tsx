@@ -14,7 +14,7 @@ const Experience = () => (
         </h2>
         <div className="w-20 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto rounded-full mb-4"></div>
         <p className="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
-          4+ years of shipping production-ready frontend at scale
+          5+ years of shipping production-ready frontend at scale
         </p>
       </div>
 
