@@ -6,12 +6,10 @@ export type Project = {
   problem: string;
   solution: string;
   technologies: string[];
-  demoLink: string; // empty when there is no public demo
-  demoLabel?: string; // defaults to "Live demo"
+  demoLink: string;
   githubLink: string;
   image: string;
   images?: string[]; // optional screenshot gallery shown in the details modal
-  mobile?: boolean; // portrait phone screenshots
   isNew?: boolean;
   gradient: string;
   featured: boolean;
@@ -21,60 +19,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    id: 12,
-    title: "BuildLedger",
-    description:
-      "Offline Android app for people building or renovating their own house. It keeps workers, attendance, wages, contractor payments, materials, bills and measurements in one encrypted ledger.",
-    problem:
-      "On a house build, wages, advances and contractor payments end up scattered across notebooks and chats. Dues get missed, and an overpayment to one contractor is easily hidden by what is owed to another.",
-    solution:
-      "Built a multi-module Kotlin and Jetpack Compose app with one-way data flow from Room to the UI. Money is stored in paise, and a separate, unit-tested finance engine calculates every balance. The database is encrypted with SQLCipher, bills are scanned on the phone with ML Kit, and the offline build has no internet permission at all.",
-    technologies: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Material 3",
-      "Room",
-      "SQLCipher",
-      "Hilt",
-      "Coroutines & Flow",
-      "WorkManager",
-      "ML Kit OCR",
-      "Gradle multi-module",
-    ],
-    demoLink: "https://github.com/mozammilrja/BuildLedger/releases/latest",
-    demoLabel: "Download APK",
-    githubLink: "https://github.com/mozammilrja/BuildLedger",
-    image: "/projects/buildledger/home.webp",
-    images: [
-      "/projects/buildledger/home.webp",
-      "/projects/buildledger/work-accounts.webp",
-      "/projects/buildledger/ledger.webp",
-      "/projects/buildledger/attendance.webp",
-      "/projects/buildledger/calculators.webp",
-      "/projects/buildledger/slab-calculator.webp",
-      "/projects/buildledger/reports.webp",
-      "/projects/buildledger/home-light.webp",
-    ],
-    mobile: true,
-    isNew: true,
-    gradient: "from-neutral-900 to-red-700",
-    featured: true,
-    highlights: ["Native Android", "Works offline", "Open source"],
-    features: [
-      "Attendance & Wage Tracking",
-      "Contractor Accounts & Dues",
-      "Overpayment Warnings",
-      "50 Construction Calculators",
-      "On-device Bill Scanning",
-      "Material Purchases & Stock",
-      "PDF & Excel Reports",
-      "Encrypted Photos & Documents",
-      "Encrypted Backups with Recovery Key",
-      "App Lock",
-    ],
-    role: "Sole Developer — architecture, Android app, finance engine, releases",
-  },
   {
     id: 11,
     title: "JARVIS AI Desktop Assistant",
@@ -98,7 +42,7 @@ export const projects: Project[] = [
       "Zustand",
       "Tailwind CSS",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "https://github.com/mozammilrja/JARVIS-AI",
     image: "/projects/jarvis-ai/system.webp",
     images: [
@@ -109,6 +53,7 @@ export const projects: Project[] = [
       "/projects/jarvis-ai/memory.webp",
       "/projects/jarvis-ai/intelligence.webp",
     ],
+    isNew: true,
     gradient: "from-slate-900 to-cyan-600",
     featured: true,
     highlights: ["Local-First AI", "Desktop App", "Security by Design"],
@@ -149,7 +94,7 @@ export const projects: Project[] = [
       "Stripe",
       "Docker",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "", // private repository
     image: "/projects/everwear/home.webp",
     images: [
@@ -196,7 +141,7 @@ export const projects: Project[] = [
       "Turborepo",
       "Docker",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "", // private repository
     image: "/projects/clinicos/dashboard.webp",
     images: [
@@ -246,7 +191,7 @@ export const projects: Project[] = [
       "Razorpay",
       "Docker",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "https://github.com/mozammilrja/Inventory_management",
     image: "/projects/assetpro/dashboard.webp",
     images: [
@@ -296,7 +241,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Docker",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "", // private repository
     image: "/projects/sme-compliance/dashboard.webp",
     images: [
@@ -343,7 +288,7 @@ export const projects: Project[] = [
       "TanStack Query",
       "Radix UI",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "", // private repository
     image: "/projects/apostle/home.webp",
     images: [
@@ -392,7 +337,7 @@ export const projects: Project[] = [
       "Razorpay",
       "Twilio",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "", // private repository
     image: "/projects/barbershop/home.webp",
     images: [
@@ -442,7 +387,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Docker",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "https://github.com/mozammilrja/google-meets-clone",
     image: "/projects/meetrix/meeting.webp",
     images: [
@@ -491,7 +436,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "shadcn/ui",
     ],
-    demoLink: "",
+    demoLink: "#",
     githubLink: "https://github.com/mozammilrja/InvoiceCraft",
     image: "/projects/invoicecraft/dashboard.webp",
     images: [

@@ -34,10 +34,10 @@ export const experienceData: Experience[] = [
     duration: 'February 2023 - July 2025',
     location: 'Chandigarh, India',
     description: [
-      'Improved WebSocket connections and real-time data synchronization within the DEX platform, reducing transaction latency by over 30 milliseconds.',
-      'Introduced a micro-frontend architecture with CI/CD across 5 web applications, increasing code modularity by 25%.',
-      'Improved app performance by 20% and cut load times by 15% through React profiling, Webpack bundling and Redux state management.',
-      'Deployed a Progressive Web Application (PWA) with a mobile-first, responsive design that raised mobile user engagement by 30%.'
+      'Improved WebSocket connections and real-time data synchronization within the DEX platform, reducing transaction latency by over 30 milliseconds, applying expertise in WebSockets, Next.js, Real-time Systems, and Event-Driven Architecture.',
+      'Pioneered the adoption of a micro-frontend architecture, increasing code modularity by 25%, enhancing scalability and maintainability for 5 web applications, utilizing Micro-Frontend and CI/CD strategies.',
+      'Boosted front-end performance using React profiling tools, Webpack, and state management with Redux, achieving a 20% improvement in app performance and a 15% reduction in load times, focusing on Performance Optimization and Bundling Strategies.',
+      'Deployed a Progressive Web Application (PWA) that elevated mobile user engagement by 30%, implementing Mobile-First Development and Responsive Design Principles.'
     ],
     techStack: ['React', 'Next.js', 'TypeScript', 'Redux', 'Web3.js', 'JavaScript', 'HTML5', 'CSS3'],
     achievements: ['30ms latency reduction', '25% code modularity increase', '20% performance improvement', '30% mobile engagement boost'],

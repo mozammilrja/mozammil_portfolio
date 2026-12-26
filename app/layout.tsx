@@ -1,16 +1,10 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { LINKS } from "@/lib/data/links";
 import React from "react";
 
-const body = Instrument_Sans({ subsets: ["latin"], display: "swap" });
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-});
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
@@ -25,7 +19,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    apple: "/favicon.avif",
   },
   openGraph: {
     title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
@@ -35,10 +29,10 @@ export const metadata: Metadata = {
     siteName: "Mozammil Raja Portfolio",
     images: [
       {
-        url: "/og.png",
+        url: "/profile.avif",
         width: 1200,
         height: 630,
-        alt: "Mozammil Raja, Full-Stack Developer",
+        alt: "Mozammil Raja - Frontend Developer Portfolio",
       },
     ],
     locale: "en_US",
@@ -49,7 +43,7 @@ export const metadata: Metadata = {
     title: "Mozammil Raja — Full-Stack Developer | React, Next.js, Node.js",
     description:
       "5+ years building web apps with React, Next.js, Node.js & MongoDB. View projects and hire me.",
-    images: ["/og.png"],
+    images: ["/profile.avif"],
     creator: "@MozammilRaja",
   },
   robots: {
@@ -77,32 +71,39 @@ export default function RootLayout({
     url: "https://mozammil-portfolio.vercel.app/",
     jobTitle: "Full-Stack Developer",
     sameAs: [
-      LINKS.linkedin,
-      LINKS.github,
+      "https://www.linkedin.com/in/mozammil-raja/",
+      "https://github.com/mozammilrja",
     ],
-    image: "https://mozammil-portfolio.vercel.app/profile.webp",
+    image: "https://mozammil-portfolio.vercel.app/profile.avif",
     knowsAbout: ["React", "Next.js", "Node.js", "MongoDB", "TypeScript", "JavaScript"],
   };
 
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth">
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${body.className} ${display.variable} antialiased`}>
+      <body className={`${inter.className} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem={true}
           disableTransitionOnChange={false}>
           {/* Skip link for keyboard accessibility */}
-          <a href="#main" className="skip-link">
+          <a href="#hero" className="skip-link">
             Skip to main content
           </a>
-          {children}
+          <main role="main">{children}</main>
         </ThemeProvider>
       </body>
     </html>

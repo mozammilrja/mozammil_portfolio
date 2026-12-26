@@ -1,95 +1,127 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
-import { LINKS } from "@/lib/data/links";
-
-const navItems = [
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "about", label: "About" },
-  { id: "techstack", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
+
+  const navItems = [
+    { href: "#hero", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
+    { href: "#techstack", label: "Skills" },
+    { href: "#contact", label: "Contact" },
+  ];
 
   useEffect(() => {
-    // A section is active while it crosses a thin band near the top third,
-    // which works for sections taller than the screen too.
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", handleScroll);
+
+    // IntersectionObserver with better margins
+    const sections = document.querySelectorAll("section[id]");
     const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-30% 0px -69% 0px" }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-20% 0px -20% 0px", // ensures mid-sections like experience activate
+        threshold: 0.3,
+      }
     );
-    document
-      .querySelectorAll("main > section[id]")
-      .forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      sections.forEach((sec) => observer.unobserve(sec));
+    };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <nav aria-label="Main" className="wrap">
-        <div className="flex h-16 items-center justify-between gap-4">
-          <a href="#hero" className="text-lg font-bold tracking-tight">
+    <header
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
+          ? "bg-white/30 dark:bg-gray-900/30 backdrop-blur-lg border-b border-white/20 dark:border-gray-800/40 shadow-md"
+          : "bg-transparent"
+        }`}>
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4">
+          {/* Logo/Name */}
+          <a
+            href="#hero"
+            className="text-xl font-bold text-gray-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">
             Mozammil Raja
           </a>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden items-center md:flex">
-              {navItems.map(({ id, label }) => (
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.replace("#", "");
+              return (
                 <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={active === id ? "true" : undefined}
-                  className={`px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
-                    active === id ? "text-primary" : "text-muted-foreground"
-                  }`}>
-                  {label}
+                  key={item.href}
+                  href={item.href}
+                  className={`relative text-base font-semibold tracking-wide transition-colors ${isActive
+                      ? "text-indigo-600 dark:text-indigo-400"
+                      : "text-gray-800 dark:text-gray-200 hover:text-indigo-500 dark:hover:text-indigo-400"
+                    }`}>
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeSection"
+                      className="absolute left-0 -bottom-1 h-[2px] w-full bg-indigo-600 dark:bg-indigo-400 rounded"
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 30,
+                      }}
+                    />
+                  )}
                 </a>
-              ))}
-            </div>
-            <a
-              href={LINKS.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline ml-2 hidden !px-4 !py-2 text-sm sm:inline-flex">
-              Resume
-            </a>
+              );
+            })}
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center space-x-2">
             <ThemeToggle />
             <button
-              className="flex h-11 w-11 items-center justify-center md:hidden"
+              className="p-2 text-gray-700 dark:text-gray-300"
               onClick={() => setIsOpen(!isOpen)}
-              aria-expanded={isOpen}
-              aria-controls="mobile-nav"
-              aria-label={isOpen ? "Close menu" : "Open menu"}>
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              aria-label="Toggle menu">
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
+        {/* Mobile Navigation */}
         {isOpen && (
-          <div id="mobile-nav" className="border-t border-border py-2 md:hidden">
-            {navItems.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className="block py-3 font-medium"
-                onClick={() => setIsOpen(false)}>
-                {label}
-              </a>
-            ))}
-            <a
-              href={LINKS.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block py-3 font-medium sm:hidden">
-              Resume
-            </a>
+          <div className="md:hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-lg shadow-lg mt-2 py-4">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.replace("#", "");
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`block px-6 py-3 text-sm font-medium transition-colors ${isActive
+                      ? "text-indigo-600 dark:text-indigo-400"
+                      : "text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400"
+                    }`}
+                  onClick={() => setIsOpen(false)}>
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         )}
       </nav>

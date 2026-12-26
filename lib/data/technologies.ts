@@ -21,10 +21,6 @@ export const technologies: Technology[] = [
   { name: "Multi-Tenant Architecture", category: "Frontend", color: "bg-indigo-300 text-indigo-900" },
   { name: "GraphQL", category: "API", color: "bg-pink-300 text-pink-900" },
 
-  // Mobile
-  { name: "Kotlin", category: "Mobile", color: "bg-violet-200 text-violet-900" },
-  { name: "Jetpack Compose", category: "Mobile", color: "bg-green-200 text-green-900" },
-
   // Styling
   { name: "Tailwind CSS", category: "Styling", color: "bg-teal-200 text-teal-900" },
   { name: "Material-UI", category: "Styling", color: "bg-blue-300 text-white" }, // optional

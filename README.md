@@ -30,12 +30,6 @@
 
 ## 📂 Featured Projects  
 
-### 🔹 [BuildLedger](https://github.com/mozammilrja/BuildLedger)  
-An **offline Android app** for tracking a house build, written in Kotlin and Jetpack Compose:  
-✔ Attendance, wages and contractor accounts  
-✔ 50 construction calculators  
-✔ Encrypted database and backups  
-
 ### 🔹 [Meetrix Meeting](https://github.com/mozammilrja/meetrix-meeting)  
 A **video conferencing app** built with Next.js, Clerk, and Stream SDK featuring:  
 ✔ Custom meeting layouts  
